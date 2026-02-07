@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>AI Construction Planning Platform</title><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>
+  
+body {
+  
+    font-family: Arial, sans-serif;
+  
+    background: #f4f6f8;
+  
+    margin: 0;
+  
+}
+  
+header {
+  
+    background: #1e293b;
+  
+    color: white;
+  
+    padding: 20px;
+  
+    text-align: center;
+  
+}
+  
+.container {
+  
+    width: 90%;
+  
+    max-width: 1000px;
+  
+    margin: auto;
+  
+    padding: 20px;
+  
+}
+  
+.card {
+  
+    background: white;
+  
+    padding: 20px;
+  
+    margin-bottom: 20px;
+  
+    border-radius: 8px;
+  
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  
+}
+  
+label {
+  
+    font-weight: bold;
+  
+}
+  
+input, select, button {
+  
+    width: 100%;
+  
+    padding: 10px;
+  
+    margin: 8px 0;
+  
+}
+  
+button {
+  
+    background: #2563eb;
+  
+    color: white;
+  
+    border: none;
+  
+    cursor: pointer;
+  
+    font-size: 16px;
+  
+}
+  
+button:hover {
+  
+    background: #1d4ed8;
+  
+}
+  
+.result {
+  
+    background: #ecfeff;
+  
+    padding: 20px;
+  
+    border-radius: 8px;
+  
+}
+  
+img {
+  
+    width: 100%;
+  
+    max-height: 350px;
+  
+    object-fit: cover;
+  
+    border-radius: 8px;
+  
+    margin-top: 15px;
+  
+}
+  
+footer {
+  
+    text-align: center;
+  
+    padding: 15px;
+  
+    background: #e5e7eb;
+  
+}
+  
+</style></head><body><header><h1>🏗️ Construction Planning Platform</h1><p>Generative AI Simulation</p><p>Created by Skyline Hackers</p></header><div class="container"><div class="card"><h2>Enter Construction Details</h2><label>Project Name</label>
+
+<input type="text" id="projectName"><label>Construction Type</label>
+
+<select id="type" onchange="toggleFloors()"><option value="">Select Construction Type</option><option>Residential Building</option><option>Commercial Building</option><option>Bridge</option><option>Road</option></select><label id="floorLabel" style="display:none;">Number of Floors</label>
+
+<input type="number" id="floors" style="display:none;"><label>Area (in sq.ft)</label>
+
+<input type="number" id="area"><label>Budget (₹ in Lakhs)</label>
+
+<input type="number" id="budget"><button onclick="generatePlan()">Generate AI Plan</button>
+
+</div><div class="card result" id="output" style="display:none;"><h2>🤖 AI Generated Construction Plan</h2><p id="planText"></p><img id="projectImage"><button onclick="downloadPDF()">⬇ Download Report (PDF)</button>
+
+</div></div><footer>© Hackathon Project | Team Skyline Hackers 🚀
+
+</footer><script>
+  
+let receiptData = {};
+  
+
+  
+function toggleFloors() {
+  
+    let type = document.getElementById("type").value;
+  
+    let floorInput = document.getElementById("floors");
+  
+    let floorLabel = document.getElementById("floorLabel");
+  
+
+  
+    if (type === "Residential Building" || type === "Commercial Building") {
+  
+        floorInput.style.display = "block";
+  
+        floorLabel.style.display = "block";
+  
+    } else {
+  
+        floorInput.style.display = "none";
+  
+        floorLabel.style.display = "none";
+  
+        floorInput.value = "";
+  
+    }
+  
+}
+  
+
+  
+function generatePlan() {
+  
+    let name = document.getElementById("projectName").value;
+  
+    let type = document.getElementById("type").value;
+  
+    let floors = Number(document.getElementById("floors").value);
+  
+    let area = Number(document.getElementById("area").value);
+  
+    let budget = Number(document.getElementById("budget").value);
+  
+
+  
+    if (!name || !type || !area || !budget ||
+  
+       ((type === "Residential Building" || type === "Commercial Building") && !floors)) {
+  
+        alert("Please fill all required details");
+  
+        return;
+  
+    }
+  
+
+  
+    let durationMin, durationMax, materials, foundation, risks, imageURL;
+  
+    let costPerSqft = (budget * 100000) / area;
+  
+
+  
+    if (type === "Residential Building") {
+  
+        durationMin = 8 + (floors * 2);
+  
+        durationMax = 10 + (floors * 2);
+  
+        materials = "Cement, Bricks, Steel, Sand, Tiles";
+  
+        foundation = "Raft Foundation";
+  
+        risks = "Weather delays, labor shortages";
+  
+        imageURL = "https://images.unsplash.com/photo-1570129477492-45c003edd2be";
+  
+    } 
+  
+    else if (type === "Commercial Building") {
+  
+        durationMin = 12 + (floors * 3);
+  
+        durationMax = 15 + (floors * 3);
+  
+        materials = "RCC, Glass Panels, Steel Frames";
+  
+        foundation = "Pile Foundation";
+  
+        risks = "Design changes, regulatory approvals";
+  
+        imageURL = "https://media.istockphoto.com/id/932755326/photo/modern-office-buildings-made-of-glass-and-concret.jpg?s=2048x2048&w=is&k=20&c=BxgeElLtXgFcoFN1jC4YiC1z1aC9suCOv2b6I4cl5uU=";
+  
+    } 
+  
+    else if (type === "Bridge") {
+  
+        durationMin = Math.round(area / 500);
+  
+        durationMax = Math.round(area / 400);
+  
+        materials = "Prestressed Concrete, Steel Cables";
+  
+        foundation = "Deep Foundation";
+  
+        risks = "Environmental impact, engineering complexity";
+  
+        imageURL = "https://media.istockphoto.com/id/1164657840/photo/city-over-bridge-with-highway-and-tall-skyscrapers-at-rajarhat-area-of-kolkata-india.jpg?s=612x612&w=0&k=20&c=S_45kNluaH_YfAPOlZJODzXz1H0l_U_QeCCGUi6DgAs=";
+  
+    } 
+  
+    else {
+  
+        durationMin = Math.round(area / 1000);
+  
+        durationMax = Math.round(area / 800);
+  
+        materials = "Bitumen, Aggregates, Asphalt";
+  
+        foundation = "Flexible Pavement";
+  
+        risks = "Traffic management, weather conditions";
+  
+          imageURL = "https://media.istockphoto.com/id/1226511155/photo/expressway-highway-under-construction.jpg?s=612x612&w=0&k=20&c=SvmoMOT2wY9J6CfyJ0z2bMmT8STpeSOf0OPiZRLNRIo=";
+    
+  
+    }
+  
+
+  
+    let duration = `${durationMin} – ${durationMax} Months`;
+  
+
+  
+    receiptData = {
+  
+        "Project Name": name,
+  
+        "Construction Type": type,
+  
+        "Floors": floors || "N/A",
+  
+        "Area": area + " sq.ft",
+  
+        "Budget": "₹" + budget + " Lakhs",
+  
+        "Cost per sq.ft": costPerSqft.toFixed(2),
+  
+        "Estimated Duration": duration,
+  
+        "Materials": materials,
+  
+        "Foundation": foundation,
+  
+        "Risks": risks
+  
+    };
+  
+
+  
+    let plan = `
+  
+<b>Project:</b> ${name}<br><br>
+  
+<b>Construction Type:</b> ${type}<br>
+  
+${floors ? `<b>Number of Floors:</b> ${floors}<br>` : ""}
+  
+<b>Area:</b> ${area} sq.ft<br>
+  
+<b>Budget:</b> ₹${budget} Lakhs<br>
+  
+<b>Cost per sq.ft (AI Calculated):</b> ₹${costPerSqft.toFixed(2)}<br>
+  
+<b>Estimated Duration:</b> ${duration}<br><br>
+  
+<b>Recommended Materials:</b> ${materials}<br>
+  
+<b>Foundation Type:</b> ${foundation}<br>
+  
+<b>Potential Risks:</b> ${risks}<br><br>
+  
+<b>AI Insight:</b> Duration and resources were dynamically calculated based on project type, floor count, area and budget.
+  
+`;
+  
+
+  
+    document.getElementById("planText").innerHTML = plan;
+  
+    document.getElementById("projectImage").src = imageURL;
+  
+    document.getElementById("output").style.display = "block";
+  
+}
+  
+
+  
+function downloadPDF() {
+  
+    const { jsPDF } = window.jspdf;
+  
+    let doc = new jsPDF();
+  
+    let y = 20;
+  
+
+  
+    doc.text("AI Construction Project Report", 20, y);
+  
+    y += 10;
+  
+
+  
+    for (let key in receiptData) {
+  
+        doc.text(`${key}: ${receiptData[key]}`, 20, y);
+  
+        y += 10;
+  
+    }
+  
+
+  
+    doc.save("Construction_Report.pdf");
+  
+}
+  
+</script></body></html>
